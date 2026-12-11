@@ -67,7 +67,14 @@ def load_metadata():
     return {}
 
 
-model = load_model()
+model = None
+model_load_error = None
+try:
+    model = load_model()
+except Exception as exc:  # pragma: no cover - defensive (e.g. version mismatch)
+    # Unpickling a scikit-learn model saved by a different scikit-learn version
+    # raises here (TypeError/ValueError in sklearn.tree._tree.Tree.__setstate__).
+    model_load_error = f"{type(exc).__name__}: {exc}"
 metadata = load_metadata()
 
 # ---------------------------------------------------------------------------
@@ -98,10 +105,20 @@ with st.expander("ℹ️ About this project", expanded=False):
 st.divider()
 
 if model is None:
-    st.error(
-        f"Model file `{MODEL_PATH}` was not found. Please run the notebook "
-        "`Water_Quality_Prediction.ipynb` first to train and save the model."
-    )
+    if model_load_error:
+        st.error(
+            f"The model file `{MODEL_PATH}` exists but could not be loaded.\n\n"
+            f"`{model_load_error}`\n\n"
+            "This is almost always a **scikit-learn version mismatch**: a model "
+            "saved with one version cannot be loaded by another. Install the "
+            "pinned versions from `requirements.txt` (scikit-learn 1.9.1) or "
+            "re-run `Water_Quality_Prediction.ipynb` to retrain and re-save it."
+        )
+    else:
+        st.error(
+            f"Model file `{MODEL_PATH}` was not found. Please run the notebook "
+            "`Water_Quality_Prediction.ipynb` first to train and save the model."
+        )
     st.stop()
 
 # ---------------------------------------------------------------------------

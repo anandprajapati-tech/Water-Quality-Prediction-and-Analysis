@@ -1,20 +1,32 @@
-# Core data handling
-pandas>=2.0
-numpy>=1.24
+# ---------------------------------------------------------------------------
+# Water Quality Prediction and Analysis - pinned dependencies
+# ---------------------------------------------------------------------------
+# These are the EXACT versions used to train and serialise
+# water_quality_model.pkl (see model_metadata.json -> "environment").
+#
+# scikit-learn is pinned on purpose. A scikit-learn model pickled by one
+# version cannot be unpickled by another version - doing so raises a
+#   TypeError / ValueError inside sklearn.tree._tree.Tree.__setstate__
+# which is exactly the error seen on Streamlit Cloud when this file used the
+# open-ended requirement "scikit-learn>=1.3" (Cloud installed 1.10.0, the
+# latest release, while the model was pickled with 1.9.1).
+#
+# Every version pinned below ships wheels for Python 3.11 - 3.14, so the app
+# installs and runs on Streamlit Community Cloud whatever interpreter it uses.
 
-# Visualization
-matplotlib>=3.7
-seaborn>=0.12
+# --- Runtime: Streamlit application + loading the saved model ---
+streamlit==1.67.0
+scikit-learn==1.9.1
+joblib==1.6.0
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
 
-# Machine Learning
-scikit-learn>=1.3
-joblib>=1.3
+# --- Visualisation (used by Water_Quality_Prediction.ipynb) ---
+matplotlib==3.11.2
+seaborn==0.13.2
 
-# Notebook execution
-jupyter>=1.0
-nbformat>=5.9
-nbconvert>=7.0
-ipykernel>=6.0
-
-# Optional interactive application
-streamlit>=1.50
+# --- Notebook execution tools (only needed to re-run the .ipynb locally) ---
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.3.0

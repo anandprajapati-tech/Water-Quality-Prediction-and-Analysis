@@ -54,5 +54,13 @@
         "Organic_carbon": 0.08228
     },
     "sklearn_version": "1.9.1",
-    "generated_at": "2026-12-07 16:51:24"
+    "environment": {
+        "python_version": "3.11.9",
+        "numpy_version": "2.4.6",
+        "pandas_version": "2.3.3",
+        "scipy_version": "1.17.1",
+        "sklearn_version": "1.9.1",
+        "joblib_version": "1.6.0"
+    },
+    "generated_at": "2026-12-11 00:00:05"
 }
